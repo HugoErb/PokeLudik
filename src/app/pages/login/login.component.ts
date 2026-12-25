@@ -3,6 +3,7 @@ import { NgClass } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SupabaseService } from '../../services/supabase.service';
+import { PromoVideoComponent } from '../../components/promo-video/promo-video.component';
 import { ICONS } from '../../constants/icons';
 
 /** Validateur de formulaire : vérifie que les champs `password` et `confirmPassword` sont identiques. */
@@ -14,7 +15,7 @@ function passwordMatchValidator(group: AbstractControl): ValidationErrors | null
 
 @Component({
   selector: 'app-login',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [NgClass, ReactiveFormsModule, PromoVideoComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './login.component.html',
   styles: [':host .auth-label { font-size: 0.875rem; }'],

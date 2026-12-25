@@ -18,7 +18,7 @@ export async function charger() {
   const sortie = chemin('.cache/fiches.mjs');
   await build({
     stdin: {
-      contents: `export { VIDEOS } from './src/videos'; export { spritesDe, verifier } from './src/engine/controle'; export { planifier, dureeDe } from './src/engine/timeline'; export { POKEDEX } from './src/kit/data';`,
+      contents: `export { VIDEOS } from './src/videos'; export { spritesDe, verifier } from './src/engine/controle'; export { planifier, dureeDe, imageDe } from './src/engine/timeline'; export { POKEDEX } from './src/kit/data';`,
       resolveDir: RACINE, loader: 'ts',
     },
     bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', outfile: sortie, logLevel: 'error',

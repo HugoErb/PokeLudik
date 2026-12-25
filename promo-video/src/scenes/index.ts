@@ -23,8 +23,10 @@ export const SCENES = {
 type Params<D> = D extends DefScene<infer P> ? P : never;
 export type SceneFiche = { [K in keyof typeof SCENES]: Params<(typeof SCENES)[K]> }[keyof typeof SCENES];
 
-/** Une vidéo : ses scènes, dans l'ordre. `duree` est en images, 30 = 1 s. */
+/** Une vidéo : ses scènes, dans l'ordre. `duree` est en images, 30 = 1 s à vitesse normale. */
 export interface Fiche {
   id: string;
+  /** Vitesse de lecture de toute la vidéo, transitions comprises. 1 par défaut ; 0.5 = deux fois plus lent. */
+  vitesse?: number;
   scenes: SceneFiche[];
 }

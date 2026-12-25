@@ -7,14 +7,14 @@ import { Iris } from '../kit/Iris';
 import { COURBE, tween } from '../kit/motion';
 import { contexteDe, SceneProvider } from './SceneContext';
 import { Pret } from './Pret';
-import { APRES, AVANT, planifier, type Etape } from './timeline';
+import { APRES, AVANT, instantDe, planifier, type Etape } from './timeline';
 import { Vol } from './Vol';
 
 /** Joue une fiche : enchaîne ses scènes et anime les passages de l'une à l'autre. */
 export const Video: FC<{ video: Fiche }> = ({ video }) => <Pret><Montage video={video} /></Pret>;
 
 const Montage: FC<{ video: Fiche }> = ({ video }) => {
-  const image = useCurrentFrame();
+  const image = instantDe(video, useCurrentFrame());
   const plan = planifier(video);
   const avancement = (coupe: number) => tween(image, coupe - AVANT, AVANT + APRES, 0, 1, COURBE.lineaire);
 
@@ -64,7 +64,7 @@ const Montage: FC<{ video: Fiche }> = ({ video }) => {
       {plan.slice(0, -1).map((e, i) => {
         const b = plan[i + 1];
         if (e.sortie !== 'relais' || !e.def.sortie || !b.def.entree) return null;
-        return <Vol key={e.fin} de={e.def.sortie(e.fiche)} vers={b.def.entree(b.fiche)} coupe={e.fin} />;
+        return <Vol key={e.fin} image={image} de={e.def.sortie(e.fiche)} vers={b.def.entree(b.fiche)} coupe={e.fin} />;
       })}
     </AbsoluteFill>
   );

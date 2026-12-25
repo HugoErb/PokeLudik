@@ -22,8 +22,8 @@ export const Root = () => (
     ))}
     <Folder name="scenes">
       {VIDEOS[0].scenes.map(scene => {
-        const video: Fiche = { id: scene.scene, scenes: [scene] };
-        return <Composition key={scene.scene} id={`scene-${scene.scene}`} component={Video} defaultProps={{ video }} {...dimensions} durationInFrames={scene.duree} />;
+        const video: Fiche = { id: scene.scene, vitesse: VIDEOS[0].vitesse, scenes: [scene] };
+        return <Composition key={scene.scene} id={`scene-${scene.scene}`} component={Video} defaultProps={{ video }} {...dimensions} durationInFrames={dureeDe(video)} />;
       })}
     </Folder>
   </>

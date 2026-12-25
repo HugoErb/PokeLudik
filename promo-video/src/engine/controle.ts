@@ -1,6 +1,6 @@
 import type { Fiche } from '../scenes';
 import { FPS } from '../kit/theme';
-import { planifier } from './timeline';
+import { planifier, vitesseDe } from './timeline';
 
 /** Pokémon affichés par une vidéo : leurs images sont téléchargées par scripts/assets.mjs. */
 export const spritesDe = (video: Fiche): number[] =>
@@ -17,7 +17,7 @@ export function verifier(video: Fiche): string[] {
     try {
       def.pokemon(fiche); // Lève une erreur si un nom est inconnu.
       const lectures = def.lectures(fiche, fiche.duree).flatMap(({ texte, de, a }) => {
-        const [affiche, requis] = [(a - de) / FPS, tempsDeLecture(texte)];
+        const [affiche, requis] = [(a - de) / (FPS * vitesseDe(video)), tempsDeLecture(texte)];
         return affiche + 0.01 >= requis ? [] : [`${ou} : « ${texte} » affiché ${affiche.toFixed(2)} s, il faut ${requis.toFixed(2)} s`];
       });
       return [...(def.controle?.(fiche) ?? []).map(e => `${ou} : ${e}`), ...lectures];

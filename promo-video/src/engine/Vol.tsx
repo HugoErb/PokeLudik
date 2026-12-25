@@ -1,5 +1,4 @@
 import type { FC } from 'react';
-import { useCurrentFrame } from 'remotion';
 import { COURBE, lerp, tween } from '../kit/motion';
 import { Sprite } from '../kit/Sprite';
 import { FlouDeMouvement } from '../kit/FlouDeMouvement';
@@ -7,8 +6,7 @@ import { APRES, AVANT } from './timeline';
 import type { Ancre } from './types';
 
 /** Trajet du Pokémon transmis entre deux scènes. Il change d'identité à mi-course, en silhouette. */
-export const Vol: FC<{ de: Ancre; vers: Ancre; coupe: number }> = ({ de, vers, coupe }) => {
-  const image = useCurrentFrame();
+export const Vol: FC<{ image: number; de: Ancre; vers: Ancre; coupe: number }> = ({ image, de, vers, coupe }) => {
   if (image < coupe - AVANT || image >= coupe + APRES) return null;
 
   const change = de.id !== vers.id;

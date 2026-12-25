@@ -1,0 +1,24 @@
+<div class="relative aspect-video overflow-hidden rounded-2xl border border-white/[0.07] bg-slate-950 shadow-2xl shadow-black/40">
+  <video
+    #video
+    src="assets/promo/accueil.mp4"
+    poster="assets/promo/accueil.jpg"
+    [muted]="true"
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="none"
+    aria-label="Présentation des 6 modes de jeu de PokéLudik"
+    (play)="isPlaying.set(true)"
+    (pause)="isPlaying.set(false)"
+    class="block h-full w-full object-cover"
+  ></video>
+  <button
+    type="button"
+    (click)="toggle()"
+    [attr.aria-label]="isPlaying() ? 'Mettre la vidéo en pause' : 'Lire la vidéo'"
+    class="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-950/60 text-white/70 transition hover:bg-slate-950/90 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+  >
+    <iconify-icon [icon]="isPlaying() ? ICONS.pause : ICONS.play" class="text-lg"></iconify-icon>
+  </button>
+</div>

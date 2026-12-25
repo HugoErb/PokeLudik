@@ -35,6 +35,7 @@ src/app/
 │   ├── my-turn-modal/
 │   ├── pokedex/
 │   ├── pokemon-card/
+│   ├── promo-video/    ← vidéo promo de /login (fichiers : assets/promo/)
 │   ├── rules-modal/
 │   └── size-up-board/  ← plateau Size It Up (sprites à l'échelle)
 │

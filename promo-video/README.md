@@ -6,7 +6,7 @@ Module Remotion indépendant de l'application. Une vidéo = **une fiche** : la l
 
 | Besoin | Où |
 |---|---|
-| Changer un texte, une durée, un Pokémon, l'ordre des scènes | La fiche, dans `src/videos/` |
+| Changer un texte, une durée, la vitesse, un Pokémon, l'ordre des scènes | La fiche, dans `src/videos/` |
 | Créer une vidéo avec les scènes existantes | Une nouvelle fiche, plus son nom dans `src/videos/index.ts` |
 | Changer une couleur, une taille de texte, une marge | `src/kit/theme.ts` |
 | Changer une courbe d'animation | `src/kit/motion.ts` |
@@ -26,12 +26,13 @@ Débuts de scène, transitions, compteurs, points, notes et images à téléchar
 | `npm run sheet -- 160-180,320-336 1` | Même chose pour des plages d'images, ici toutes les images. Troisième argument : la vidéo, si ce n'est pas la première |
 | `npm run studio` | Aperçu interactif : chaque vidéo, et chaque scène seule dans le dossier « scenes » |
 | `npm run render -- accueil` | Rendu final dans `out/accueil.mp4` : 1920x1080, 30 images/s, h264, sans son |
+| `npm run web -- accueil` | Version légère du rendu pour l'application (720p, environ 3 Mo) et son affiche, dans `src/assets/promo/`. La page de connexion affiche `accueil` |
 
-Ordre conseillé : modifier, `check`, `sheet` sur ce qui a changé, puis `render`.
+Ordre conseillé : modifier, `check`, `sheet` sur ce qui a changé, `render`, puis `web` si la vidéo est affichée dans l'application.
 
 ## Scènes
 
-Toutes prennent `duree`, en images (30 = 1 s). Les scènes de mode prennent aussi `phrase`, affichée sous le nom du mode.
+Toutes prennent `duree`, en images (30 = 1 s à vitesse normale). Les scènes de mode prennent aussi `phrase`, affichée sous le nom du mode.
 
 | `scene` | Autres paramètres | Durée d'origine |
 |---|---|---|
@@ -45,6 +46,8 @@ Toutes prennent `duree`, en images (30 = 1 s). Les scènes de mode prennent auss
 | `final` | `slogan` (2 lignes), `nom`, `appel` | 156 |
 
 Les noms de Pokémon et de stats sont ceux de `src/assets/pokemon.json`. Une durée peut varier de 10 à 20 % sans retouche : seul le milieu de la scène s'étire. `check` signale un texte affiché trop peu de temps.
+
+`vitesse`, en tête de fiche, ralentit ou accélère toute la vidéo, transitions comprises (1 par défaut). Durée finale : somme des `duree`, divisée par `vitesse`. `accueil` : 765 / 0,85 = 900 images, soit 30 s.
 
 ## Transitions
 

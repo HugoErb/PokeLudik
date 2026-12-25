@@ -9,7 +9,7 @@ import { charger, chemin, paquet, remotionAsync, videoDe } from './commun.mjs';
 
 const [quoi = '', pas = '5', id] = process.argv.slice(2);
 await preparer();
-const { VIDEOS, planifier, dureeDe } = await charger();
+const { VIDEOS, planifier, dureeDe, imageDe } = await charger();
 const video = videoDe(VIDEOS, id);
 const plan = planifier(video);
 
@@ -20,7 +20,7 @@ const plages = quoi.split(',').map(nom => {
     console.error(`Scènes : ${plan.map(e => e.fiche.scene).join(', ')} (ou une plage d'images, par exemple 160-180)`);
     process.exit(1);
   }
-  return { nom, debut: a ? +a : etape.debut, fin: Math.min(dureeDe(video) - 1, a ? +b : etape.fin - 1) };
+  return { nom, debut: a ? +a : imageDe(video, etape.debut), fin: Math.min(dureeDe(video) - 1, a ? +b : imageDe(video, etape.fin) - 1) };
 });
 
 const bundle = paquet();

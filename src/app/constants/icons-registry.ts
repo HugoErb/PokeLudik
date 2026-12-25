@@ -26,4 +26,6 @@ export function registerIcons(): void {
   addIcon('mdi:currency-usd', { body: "<path fill=\"currentColor\" d=\"M7 15h2c0 1.08 1.37 2 3 2s3-.92 3-2c0-1.1-1.04-1.5-3.24-2.03C9.64 12.44 7 11.78 7 9c0-1.79 1.47-3.31 3.5-3.82V3h3v2.18C15.53 5.69 17 7.21 17 9h-2c0-1.08-1.37-2-3-2S9 7.92 9 9c0 1.1 1.04 1.5 3.24 2.03C14.36 11.56 17 12.22 17 15c0 1.79-1.47 3.31-3.5 3.82V21h-3v-2.18C8.47 18.31 7 16.79 7 15\"/>", width: 24, height: 24 });
   addIcon('mdi:human-male-height', { body: "<path fill=\"currentColor\" d=\"M7 2c1.78 0 2.67 2.16 1.42 3.42C7.16 6.67 5 5.78 5 4a2 2 0 0 1 2-2M5.5 7h3a2 2 0 0 1 2 2v5.5H9V22H5v-7.5H3.5V9a2 2 0 0 1 2-2M21 8h-6v2h6m0 1h-3v2h3m0-11h-6v2h6m0 1h-3v2h3m0 7h-6v2h6m0 4h-6v2h6m0-5h-3v2h3\"/>", width: 24, height: 24 });
   addIcon('mdi:timer-outline', { body: "<path fill=\"currentColor\" d=\"M12 20a7 7 0 0 1-7-7a7 7 0 0 1 7-7a7 7 0 0 1 7 7a7 7 0 0 1-7 7m7.03-12.61l1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9a9 9 0 0 0 9 9c5 0 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z\"/>", width: 24, height: 24 });
+  addIcon('mdi:play', { body: "<path fill=\"currentColor\" d=\"M8 5.14v14l11-7z\"/>", width: 24, height: 24 });
+  addIcon('mdi:pause', { body: "<path fill=\"currentColor\" d=\"M14 19h4V5h-4M6 19h4V5H6z\"/>", width: 24, height: 24 });
 }

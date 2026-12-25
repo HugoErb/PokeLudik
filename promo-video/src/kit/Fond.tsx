@@ -12,7 +12,7 @@ export const Fond: FC<{ de: Accent; vers?: Accent; t?: number }> = ({ de, vers =
   const secondaire = melange(ACCENTS[de].secondaire, ACCENTS[vers].secondaire, t);
   // Un nombre entier de carreaux sur la durée : la grille raccorde quand la vidéo boucle.
   const tour = image / durationInFrames;
-  const glisse = tour * PAS * Math.max(1, Math.round(durationInFrames / 90));
+  const glisse = tour * PAS * Math.max(1, Math.round(durationInFrames / 112));
   const houle = Math.sin(tour * Math.PI * 2 * 3);
 
   return (
