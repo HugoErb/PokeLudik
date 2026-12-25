@@ -116,3 +116,4 @@ bash redeploiement.sh      # déploiement prod
 - Icônes : **Iconify** (`iconify-icon`, registry dans `constants/icons-registry.ts`)
 - Animations : centralisées dans `constants/animations.ts`
 - Backend : **Supabase** (PostgreSQL + realtime channels + auth)
+- Vidéos promo : **Remotion**, dans `promo-video/` (module indépendant). Lire seulement `promo-video/README.md` pour en modifier ou en créer une
